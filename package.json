@@ -1,0 +1,11 @@
+{
+  "name": "breltz-intelligence-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive product prototype for Breltz Intelligence, a returns and profitability intelligence platform.",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "check": "node --check server.js && node --check assets/data.js && node --check assets/app.js"
+  }
+}
