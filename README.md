@@ -118,12 +118,12 @@ The implementation was developed iteratively with OpenCode, with the discovery a
 
 ## 7. Technology and Implementation
 
-- **HTML** for the application structure and supporting analysis page.
-- **CSS** for typography, layout, responsive behaviour and print styles.
-- **Vanilla JavaScript** for navigation, rendering, filters, charts and interactive details.
-- **Node.js** for the lightweight local development server.
-- **Git and GitHub** for version control and source hosting.
-- **GitHub Actions and GitHub Pages** for deployment.
+- **HTML:** Application structure and supporting analysis page.
+- **CSS:** Typography, layout, responsive behaviour and print styles.
+- **Vanilla JavaScript:** Navigation, rendering, filters, charts and interactive details.
+- **Node.js:** Lightweight local development server.
+- **Git and GitHub:** Version control and source hosting.
+- **GitHub Actions and GitHub Pages:** Deployment.
 
 The prototype is static and has no runtime package dependencies. It does not require a backend or database to run in its current demonstration form.
 
@@ -131,32 +131,28 @@ The prototype is static and has no runtime package dependencies. It does not req
 
 Requires Node.js.
 
-\`\`\`bash
-npm start
-\`\`\`
+To start the local server, run the following command:
 
-Then open http://localhost:4173.
+**npm start**
 
-To run the available JavaScript syntax checks:
+Then open http://localhost:4173 in your browser.
 
-\`\`\`bash
-npm run check
-\`\`\`
+To run the available JavaScript syntax checks, execute:
+
+**npm run check**
 
 ## 8. Repository Structure
 
-\`\`\`text
-index.html                  Main application shell
-analysis.html               Print-ready one-page business analysis
-ANALYSIS.md                 Supporting business analysis
-assets/app.js               Navigation, rendering and interactions
-assets/data.js              Case data and interface content
-assets/styles.css           Typography, layout and responsive styles
-server.js                   Local static server
-package.json                Project scripts
-.nojekyll                   GitHub Pages compatibility
-.github/workflows/pages.yml GitHub Pages deployment workflow
-\`\`\`
+- **index.html:** Main application shell.
+- **analysis.html:** Print-ready one-page business analysis.
+- **ANALYSIS.md:** Supporting business analysis.
+- **assets/app.js:** Navigation, rendering and interactions.
+- **assets/data.js:** Case data and interface content.
+- **assets/styles.css:** Typography, layout and responsive styles.
+- **server.js:** Local static server.
+- **package.json:** Project scripts.
+- **.nojekyll:** GitHub Pages compatibility file.
+- **.github/workflows/pages.yml:** GitHub Pages deployment workflow.
 
 ## 9. Next Steps Beyond This Prototype
 
