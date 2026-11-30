@@ -1,96 +1,102 @@
 # Breltz Intelligence
 
-Interactive product prototype for **Breltz Intelligence**, a Returns & Profitability Intelligence Platform built for the Hawky.ai Product Manager / Forward Deployed Engineer assignment.
+## Overview
 
-The prototype is a dependency-free static application: HTML, CSS and vanilla JavaScript. It is designed for GitHub Pages and can also run locally with a zero-dependency Node server.
+Breltz Intelligence is a static product prototype for a returns and profitability platform. It uses the discovery call and assignment brief to show how Breltz could connect acquisition, orders, product details, support complaints, returns, quality checks and inventory evidence around a shared order ID.
 
-## Run locally
+The app is built with HTML, CSS and vanilla JavaScript. It has no runtime dependencies. It runs from a local static server and from a GitHub Pages repository subpath.
+
+## Key Features
+
+- Business Overview with confirmed revenue, growth, margin and return figures, plus a separate view of COD RTO.
+- Product and colour investigation with filters, relative indices, complaint themes and side by side product comparison.
+- Advertising view that separates reported ROAS from profitability after returns and labels campaign records as illustrative.
+- Customer complaint themes, illustrative complaint samples and a clearly marked unavailable customer type view.
+- Order investigation with three demonstration orders and an eight stage journey across systems, including broken joins.
+- Insights and recommendations that separate confirmed findings, hypotheses, data gaps and proposed actions.
+- Data connections map for eight source systems and the requested order ID join layer.
+- In app business analysis with links to a one page HTML document and a Markdown source.
+- Responsive layouts, print styles and data labels that distinguish confirmed figures, derived calculations and illustrative data.
+
+## Screenshots
+
+Capture screenshots from the deployed site or from `http://localhost:4173`. The most useful views are:
+
+- Business Overview with the KPI cards and channel return table.
+- Product and Colour Analysis with the product filter and return volume matrix.
+- Advertising Performance with the measurement gap and campaign rows.
+- Order Investigation with a demonstration journey open.
+- Insights and Recommendations with a recommendation card expanded.
+- Data Connections with the order ID join map.
+
+No screenshot assets are committed in this repository.
+
+## Project Structure
+
+```text
+index.html        Application shell, navigation, filters and drawer
+analysis.html     Print ready one page business analysis
+ANALYSIS.md       Markdown business analysis
+assets/app.js     Routing, rendering, charts and interactions
+assets/data.js    Typed case data and business copy
+assets/styles.css Typography, layout, responsive and print styles
+server.js         Optional zero dependency static server
+package.json      Local commands
+.nojekyll         GitHub Pages compatibility file
+.github/workflows/pages.yml  GitHub Actions deployment workflow
+```
+
+## Getting Started
+
+Use Node.js:
 
 ```bash
 npm start
 ```
 
-Open <http://localhost:4173>.
+Open `http://localhost:4173`.
 
-Alternatively, with Python:
+Alternative with Python:
 
 ```bash
 python -m http.server 4173
 ```
 
-The app also works when `index.html` is opened directly in a browser because it uses classic scripts and relative paths only.
+The app also opens directly from `index.html` because it uses classic scripts and relative paths.
 
-## What is included
+## Validation
 
-- `index.html` — application shell, persistent sidebar, filters and drawer.
-- `assets/styles.css` — design system, responsive layout and print styles.
-- `assets/data.js` — typed case data: confirmed figures, derived calculations and illustrative demonstration records.
-- `assets/app.js` — navigation, filters, charts, drill-downs, order search and interaction logic.
-- `analysis.html` — print-ready one-page business analysis.
-- `ANALYSIS.md` — Markdown version of the supporting analysis.
-- `server.js` — optional zero-dependency static server.
-- `.nojekyll` — GitHub Pages compatibility.
-
-## Product modules
-
-1. **Business Overview** — revenue, margin, returns, channel comparison, RTO distinction, cost and inventory impact.
-2. **Product & Colour Analysis** — product and colour filters, relative volume/rate views, reason themes and SKU comparison.
-3. **Advertising Performance** — spend, reported ROAS, campaign investigation and the return-attribution gap.
-4. **Customer Insights** — complaint themes, illustrative samples, fragmentation and unavailable customer-type analysis.
-5. **Order Investigation** — searchable demonstration orders with an eight-stage source journey and explicit broken joins.
-6. **Insights & Recommendations** — expandable, evidence-backed cards separated into confirmed findings, hypotheses and data gaps.
-7. **Data Connections** — eight source systems, proposed order-ID flow and requested integrations.
-8. **Business Analysis** — in-app view plus links to the standalone document and Markdown source.
-
-## Data integrity
-
-The interface uses three visible categories:
-
-- **Confirmed from call** — stated directly in the discovery call or brief.
-- **Derived calculation** — mathematically supported, with assumptions shown.
-- **Illustrative demo** — created only to make the prototype interactive.
-
-The prototype deliberately does **not** show a return-adjusted ROAS figure, first-time versus repeat return rates, or campaign-level return rates. Those metrics require joins that are described in the Data Connections module.
-
-## Interaction notes
-
-- Sidebar navigation also works through URL hashes, for example `#insights`.
-- Period and channel filters update illustrative indices and chart views; confirmed call figures remain unfiltered and are labelled as such.
-- KPI cards, product rows, campaign rows, source cards and journey steps open detail drawers.
-- Order search accepts `DEMO-10482`, `DEMO-10731` and `DEMO-10904`.
-- Recommendation cards are native expandable details elements.
-- `ANALYSIS.md` and `analysis.html` are linked from the in-app Business Analysis module.
-
-## Checks
+Run syntax checks:
 
 ```bash
 npm run check
 ```
 
-This runs Node syntax checks on the server and browser scripts.
+Manual checks to repeat after changes:
 
-## GitHub Pages deployment
+- Open all eight hash routes: `#overview`, `#products`, `#ads`, `#customers`, `#orders`, `#insights`, `#data` and `#analysis`.
+- Open and close detail drawers from KPI cards, campaigns, channels, products, sources and journey steps.
+- Change the period and channel filters and confirm that confirmed call figures stay unchanged.
+- Search for `DEMO-10482`, `DEMO-10731` and `DEMO-10904`.
+- Expand recommendation cards and switch insight filters.
+- Check layouts at 390 px, 768 px, 1024 px, 1280 px and 1440 px.
 
-This repository initially had no Git history and no configured remote. No commit or deployment was performed. To publish:
+## Deployment
 
-```bash
-git init
-git add .
-git commit -m "Add Breltz Intelligence interactive prototype"
-git branch -M main
-git remote add origin <your-repository-url>
-git push -u origin main
-```
+The repository is `https://github.com/Abhay-SKulkarni123/breltz-intelligence`. The default branch is `main`.
 
-Then in the GitHub repository, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, and save. The site will be available at the repository’s GitHub Pages URL.
+The included GitHub Actions workflow publishes the site when changes reach `main`. In the repository, set **Settings**, **Pages**, **Build and deployment**, **Source** to **GitHub Actions**. Do not claim deployment is complete until the workflow has run successfully and the Pages URL has been checked.
 
-If a Git repository and remote already exist, use the normal flow without force-pushing:
+The site uses relative asset paths and hash routes, so it works from the repository subpath `/breltz-intelligence/`. The `.nojekyll` file is included.
 
-```bash
-git status
-git add .
-git commit -m "Add Breltz Intelligence interactive prototype"
-git push
-```
+If GitHub Pages is configured from a branch instead, choose `main` and `/ (root)` and confirm that the site still loads assets from the repository subpath.
 
-No API keys, tokens or credentials are required by the application.
+## Data Note
+
+The interface labels every figure as one of three types:
+
+- Confirmed from call: stated in the discovery call or assignment brief.
+- Derived calculation: calculated from confirmed figures with assumptions shown.
+- Illustrative demo: created only to make the prototype interactive.
+
+The app does not show ROAS after returns, customer type return rates or campaign level return rates because the required joins were not supplied. Illustrative orders, campaigns, indices and complaint samples are labelled in the interface and are not real business records.

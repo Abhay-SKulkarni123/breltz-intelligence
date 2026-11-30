@@ -17,11 +17,11 @@
 
   const routes = {
     overview: { eyebrow: 'Module 01', title: 'Business Overview' },
-    products: { eyebrow: 'Module 02', title: 'Product & Colour Analysis' },
+    products: { eyebrow: 'Module 02', title: 'Product and Colour Analysis' },
     ads: { eyebrow: 'Module 03', title: 'Advertising Performance' },
     customers: { eyebrow: 'Module 04', title: 'Customer Insights' },
     orders: { eyebrow: 'Module 05', title: 'Order Investigation' },
-    insights: { eyebrow: 'Module 06', title: 'Insights & Recommendations' },
+    insights: { eyebrow: 'Module 06', title: 'Insights and Recommendations' },
     data: { eyebrow: 'Module 07', title: 'Data Connections' },
     analysis: { eyebrow: 'Supporting analysis', title: 'Business Analysis' }
   };
@@ -78,7 +78,7 @@
 
   function filterContext() {
     const channel = D.channels.find((item) => item.id === state.channel);
-    return `${D.periods[state.period].label} · ${channel ? channel.name : 'All channels'}`;
+    return `${D.periods[state.period].label}, ${channel ? channel.name : 'All channels'}`;
   }
 
   function barChart(items, options) {
@@ -108,7 +108,7 @@
       ${seriesA.map((value, index) => `<circle class="series-point" cx="${44 + index * 60}" cy="${150 - (value - 20) * 1.55}" r="3.5"></circle>`).join('')}
       ${seriesB.map((value, index) => `<circle class="series-point series-point--amber" cx="${44 + index * 60}" cy="${150 - (value - 20) * 1.55}" r="3.5"></circle>`).join('')}
       <text class="axis-label" x="44" y="176">Earlier</text><text class="axis-label" x="466" y="176">Recent</text>
-      <text class="axis-label" x="44" y="18">Illustrative index — not observed monthly values</text>
+      <text class="axis-label" x="44" y="18">Illustrative index, not observed monthly values</text>
     </svg></div>
     <div class="small muted" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px">
       <span><span style="display:inline-block;width:14px;height:2px;background:var(--accent);vertical-align:middle;margin-right:5px"></span>Return pressure</span>
@@ -141,23 +141,23 @@
       .map((channel) => ({
         label: channel.name,
         value: (channel.returnLow + channel.returnHigh) / 2,
-        display: channel.returnLabel.replace('customer-initiated', 'cust.-init.'),
+        display: channel.returnLabel,
         color: channel.id === 'myntra' ? 'red' : channel.id === 'amazon' ? 'blue' : 'amber',
         note: `${esc(channel.scope)} ${tag('confirmed', 'Call figure')}`
       }));
 
-    return `${pageIntro('Business overview', 'Growth is strong. Margin is not.', 'Breltz is scaling revenue while contribution margin and returns erode profitability. Start here, then follow the evidence into product, channel, advertising and customer investigation.', `<span class="context-chip">${icon('info')} ${esc(filterContext())} ${tip('Confirmed call figures are not filter-scoped. Illustrative charts respond to filters and are labelled.')}</span>`)}
+    return `${pageIntro('Business overview', 'Revenue is growing while margin is falling.', 'Revenue is growing while contribution margin falls and returns remain high. Review the confirmed figures, then follow the evidence into product, channel, advertising and customer data.', `<span class="context-chip">${icon('info')} ${esc(filterContext())} ${tip('Confirmed call figures are not filter-scoped. Illustrative charts respond to filters and are labelled.')}</span>`)}
       ${kpiGrid()}
       <section class="section">
-        ${sectionHead('Return accounting', 'Customer-initiated returns and RTO are different failure modes and should not be treated as one comparable KPI.', tag('confirmed'))}
+        ${sectionHead('Return accounting', 'Customer returns and RTO are different failure modes and should not be combined into one KPI.', tag('confirmed'))}
         <div class="grid grid--23">
           <div class="card">
-            <div class="card-head"><div><h3>Customer-initiated returns by channel</h3><p>Percent of orders returned by customers, not RTO.</p></div>${tag('confirmed')}</div>
-            ${barChart(channelItems, { ariaLabel: 'Customer-initiated return rates by channel' })}
-            <div class="callout callout--amber mt-18"><strong>Why this matters</strong><p>The overall 30% dashboard figure includes RTO. The channel figures above are customer-initiated only, so they are not additive or directly comparable.</p></div>
+            <div class="card-head"><div><h3>Customer returns by channel</h3><p>Share of orders returned by customers, excluding RTO.</p></div>${tag('confirmed')}</div>
+            ${barChart(channelItems, { ariaLabel: 'Customer return rates by channel' })}
+            <div class="callout callout--amber mt-18"><strong>Interpretation</strong><p>The overall 30% dashboard figure includes RTO. The channel figures above count customer returns only, so they are not additive or directly comparable.</p></div>
           </div>
           <div class="card">
-            <div class="card-head"><div><h3>RTO is a separate path</h3><p>COD risk, not a product preference signal.</p></div>${tag('confirmed')}</div>
+            <div class="card-head"><div><h3>RTO follows a separate path</h3><p>COD risk, not a product preference signal.</p></div>${tag('confirmed')}</div>
             <div class="metric-stack">
               <div><div class="metric-row"><span>COD share of website orders</span><strong>≈35%</strong></div><div class="metric-caption">${tag('confirmed')}</div></div>
               <div><div class="metric-row"><span>RTO within COD orders</span><strong>17–18%</strong></div><div class="metric-caption">${tag('confirmed')} RTO is measured within COD, not all orders.</div></div>
@@ -176,17 +176,17 @@
             ${marginSvg()}
           </div>
           <div class="card">
-            <div class="card-head"><div><h3>Operating pressure</h3><p>Directional shape only.</p></div>${tag('demo', 'Illustrative')}</div>
+            <div class="card-head"><div><h3>Illustrative operating pattern</h3><p>Direction only.</p></div>${tag('demo', 'Illustrative')}</div>
             ${trendSvg()}
             <div class="callout callout--blue mt-12"><strong>No monthly actuals supplied</strong><p>This visualisation exists to show the proposed monitoring pattern, not to claim measured performance.</p></div>
           </div>
         </div>
       </section>
       <section class="section">
-        ${sectionHead('Channel comparison', 'Sales mix and stated customer-initiated return rates. Click a channel to inspect its data scope.', tag('confirmed'))}
+        ${sectionHead('Channel comparison', 'Sales mix and stated customer return rates. Click a channel to inspect its data scope.', tag('confirmed'))}
         <div class="card card--flush">
           <div class="table-wrap"><table>
-            <thead><tr><th>Channel</th><th>Sales share</th><th>Customer-initiated returns</th><th>Scope and limitations</th><th aria-label="Open"></th></tr></thead>
+            <thead><tr><th>Channel</th><th>Sales share</th><th>Customer returns</th><th>Scope and limitations</th><th aria-label="Open"></th></tr></thead>
             <tbody>${D.channels.filter((channel) => channel.id !== 'all').filter((channel) => state.channel === 'all' || channel.id === state.channel).map((channel) => `<tr class="row-link" data-channel-detail="${esc(channel.id)}" tabindex="0" role="button" aria-label="Open channel details for ${esc(channel.name)}">
               <td><strong>${esc(channel.name)}</strong></td><td>≈${channel.share}%</td><td>${esc(channel.returnLabel)}</td><td class="small muted">${esc(channel.scope)}</td><td class="right">${icon('arrow')}</td>
             </tr>`).join('')}</tbody>
@@ -195,11 +195,11 @@
         </div>
       </section>
       <section class="section">
-        ${sectionHead('Return cost and inventory impact', 'Why returns are a contribution-margin problem, not only a customer-experience problem.', tag('confirmed'))}
+        ${sectionHead('Return cost and inventory impact', 'Returns affect contribution margin as well as customer experience.', tag('confirmed'))}
         <div class="grid grid--23">
           <div class="grid grid--3" style="align-content:start">
-            ${D.inventoryFacts.slice(0, 3).map((fact) => `<div class="card"><p class="small muted mb-0">${esc(fact.label)}</p><div class="kpi-value" style="font-size:22px;margin:10px 0 4px">${esc(fact.value)}</div><p class="small muted mb-0">${esc(fact.unit)}</p>${tag(fact.category)}</div>`).join('')}
-            ${D.inventoryFacts.slice(3).map((fact) => `<div class="card"><p class="small muted mb-0">${esc(fact.label)}</p><div class="kpi-value" style="font-size:22px;margin:10px 0 4px">${esc(fact.value)}</div><p class="small muted mb-0">${esc(fact.unit)}</p>${tag(fact.category)}</div>`).join('')}
+            ${D.inventoryFacts.slice(0, 3).map((fact) => `<div class="card"><p class="small muted mb-0">${esc(fact.label)}</p><div class="kpi-value" style="margin:10px 0 4px">${esc(fact.value)}</div><p class="small muted mb-0">${esc(fact.unit)}</p>${tag(fact.category)}</div>`).join('')}
+            ${D.inventoryFacts.slice(3).map((fact) => `<div class="card"><p class="small muted mb-0">${esc(fact.label)}</p><div class="kpi-value" style="margin:10px 0 4px">${esc(fact.value)}</div><p class="small muted mb-0">${esc(fact.unit)}</p>${tag(fact.category)}</div>`).join('')}
           </div>
           <div class="card">
             <div class="card-head"><div><h3>Alerts and business observations</h3><p>Each alert links to the relevant investigation area.</p></div></div>
@@ -207,7 +207,7 @@
               <div class="alert alert--risk"><span class="alert-bar"></span><div><strong>Margin fell 13 percentage points</strong><p>From ≈22% to 9%. No cost bridge was supplied.</p></div>${tag('confirmed')}</div>
               <div class="alert"><span class="alert-bar"></span><div><strong>Commuter 28L combines scale and returns</strong><p>≈30% of website revenue and the highest absolute return count.</p></div>${tag('confirmed')}</div>
               <div class="alert alert--info"><span class="alert-bar"></span><div><strong>Grade A stock can be stranded</strong><p>≈300 Commuter units in returns during website stock-outs; reverse transit takes 8–10 days.</p></div>${tag('confirmed')}</div>
-              <div class="alert"><span class="alert-bar"></span><div><strong>Advertising looks better than profit</strong><p>Meta reports purchases only; return-adjusted ROAS is unavailable.</p></div>${tag('confirmed')}</div>
+              <div class="alert"><span class="alert-bar"></span><div><strong>Reported ad ROAS excludes returns</strong><p>Meta reports purchases only. ROAS after returns cannot be calculated from the supplied data.</p></div>${tag('confirmed')}</div>
             </div>
           </div>
         </div>
@@ -233,7 +233,7 @@
       <span class="matrix-quadrant" style="right:12px;top:12px">Higher rate</span>
       <span class="matrix-quadrant" style="right:12px;bottom:28px">Scale + rate</span>
       <span class="matrix-quadrant" style="left:12px;bottom:28px">Lower rate</span>
-      <span class="matrix-axis-x">Return volume index →</span><span class="matrix-axis-y">Return rate index →</span>
+      <span class="matrix-axis-x">Return volume index</span><span class="matrix-axis-y">Return rate index</span>
       ${items.map((product, index) => {
         const left = 12 + (product.volumeIndex / 100) * 76;
         const top = 12 + (1 - product.rateIndex / 100) * 74;
@@ -282,8 +282,8 @@
       <div class="product-workbench">
         <div class="card card--flush">${productTable()}</div>
         <div class="card">
-          <div class="card-head"><div><h3>${esc(selected.name)}</h3><p>${esc(selected.family)} · click rows or bubbles for more detail.</p></div>${selected.findingCategory === 'demo' ? tag('demo') : tag('confirmed')}</div>
-          <div class="metric-row"><span>Highest-signal finding</span><strong style="font-size:14px">${esc(selected.finding)}</strong></div>
+          <div class="card-head"><div><h3>${esc(selected.name)}</h3><p>${esc(selected.family)}, click rows or bubbles for more detail.</p></div>${selected.findingCategory === 'demo' ? tag('demo') : tag('confirmed')}</div>
+          <div class="metric-row"><span>Reported finding</span><strong>${esc(selected.finding)}</strong></div>
           <div class="divider"></div>
           <dl class="definition-grid">
             <dt>Official fit</dt><dd>${esc(selected.officialFit)}</dd>
@@ -310,7 +310,7 @@
         </div>
       </section>
       <section class="section">
-        ${sectionHead('Volume versus rate', 'A two-dimensional view prevents a low-rate, high-volume SKU from hiding behind a small denominator.', tag('demo'))}
+        ${sectionHead('Volume versus rate', 'This view separates return volume from return rate so a high volume SKU is not hidden by a low rate.', tag('demo'))}
         <div class="grid grid--23"><div class="card">${matrixChart()}</div>
           <div class="card">
             <div class="card-head"><div><h3>Colour-level signal</h3><p>Operations lead’s current analysis, with illustrative relative indices.</p></div>${tag('confirmed')}</div>
@@ -329,20 +329,20 @@
       .filter((campaign) => state.channel === 'all' || campaign.channel === state.channel);
     const options = D.products.map((product) => `<option value="${esc(product.id)}" ${state.adProduct === product.id ? 'selected' : ''}>${esc(product.name)}</option>`).join('');
 
-    return `${pageIntro('Advertising performance', 'Purchase attribution is not profitability.', 'Meta reports purchases but never learns which orders were returned. The gap between reported ROAS and actual contribution is the central measurement problem in this module.', `<span class="context-chip">${esc(filterContext())}</span>`)}
+    return `${pageIntro('Advertising performance', 'Purchase attribution is not profitability.', 'Meta reports purchases but does not receive return outcomes. The gap between reported ROAS and contribution after returns is the measurement problem in this module.', `<span class="context-chip">${esc(filterContext())}</span>`)}
       <div class="kpi-grid">
-        <button class="kpi" type="button" data-ad-detail="spend"><div class="kpi-top"><span class="kpi-label">Meta monthly spend</span>${tag('confirmed')}</div><div class="kpi-value" style="font-size:25px">₹28<small> L</small></div><div class="kpi-context">Total marketing ≈₹45–48 L / month</div></button>
-        <button class="kpi" type="button" data-ad-detail="meta-roas"><div class="kpi-top"><span class="kpi-label">Meta dashboard ROAS</span>${tag('confirmed')}</div><div class="kpi-value">3.2<small>x</small></div><div class="kpi-context">Purchase-based, return-blind</div></button>
-        <button class="kpi" type="button" data-ad-detail="commuter-roas"><div class="kpi-top"><span class="kpi-label">Commuter ad subset</span>${tag('confirmed')}</div><div class="kpi-value" style="font-size:25px">4.5–5<small>x</small></div><div class="kpi-context">Some Commuter 28L advertisements</div></button>
+        <button class="kpi" type="button" data-ad-detail="spend"><div class="kpi-top"><span class="kpi-label">Meta monthly spend</span>${tag('confirmed')}</div><div class="kpi-value">₹28<small> L</small></div><div class="kpi-context">Total marketing ≈₹45–48 L / month</div></button>
+        <button class="kpi" type="button" data-ad-detail="meta-roas"><div class="kpi-top"><span class="kpi-label">Meta dashboard ROAS</span>${tag('confirmed')}</div><div class="kpi-value">3.2<small>x</small></div><div class="kpi-context">Based on purchases, excludes returns</div></button>
+        <button class="kpi" type="button" data-ad-detail="commuter-roas"><div class="kpi-top"><span class="kpi-label">Commuter ad subset</span>${tag('confirmed')}</div><div class="kpi-value">4.5–5<small>x</small></div><div class="kpi-context">Some Commuter 28L advertisements</div></button>
         <button class="kpi" type="button" data-ad-detail="attribution"><div class="kpi-top"><span class="kpi-label">Reliable source attribution</span>${tag('confirmed')}</div><div class="kpi-value">≈40<small>%</small></div><div class="kpi-context">Of Shopify orders</div></button>
       </div>
       <section class="section">
-        ${sectionHead('The measurement gap', 'No return-adjusted ROAS is shown because the required join does not exist.', tag('confirmed'))}
+        ${sectionHead('The measurement gap', 'No ROAS after returns is shown because the required join does not exist.', tag('confirmed'))}
         <div class="card">
           <div class="gap-visual">
-            <div class="gap-box"><span class="small muted">Meta reports</span><strong>3.2x</strong><p>Purchase-attributed ROAS at the time of the call</p></div>
+            <div class="gap-box"><span class="small muted">Meta reports</span><strong>3.2x</strong><p>ROAS based on purchases at the time of the call</p></div>
             <div class="gap-arrow">${icon('arrow')}</div>
-            <div class="gap-box"><span class="small muted">Profitability needs</span><strong style="font-size:16px;color:var(--amber)">Requires order-to-return attribution</strong><p>No figure is claimed. Return, refund and campaign IDs must be joined by order ID.</p></div>
+            <div class="gap-box"><span class="small muted">Profitability measurement needs</span><strong style="color:var(--amber)">Requires order to return attribution</strong><p>No figure is claimed. Return, refund and campaign IDs must be joined by order ID.</p></div>
           </div>
           <div class="callout callout--amber mt-18"><strong>What is missing</strong><ul><li>Campaign and creative identifiers stored on Shopify orders</li><li>Return and refund outcomes joined to those order IDs</li><li>Channel field and reliable UTM coverage, including WhatsApp-assisted COD orders</li></ul></div>
         </div>
@@ -356,7 +356,7 @@
         ${campaigns.length ? `<div class="card card--flush">
           <div class="campaign-head"><span>Campaign / creative</span><span>Spend index</span><span>Purchase index</span><span>ROAS</span><span></span></div>
           ${campaigns.map((campaign) => `<div class="campaign-item" role="button" tabindex="0" data-campaign="${esc(campaign.id)}" aria-label="Open campaign ${esc(campaign.name)}">
-            <div class="campaign-row"><div class="campaign-name"><strong>${esc(campaign.name)}</strong><span>${esc(campaign.kind)} · ${esc(campaign.product)} · ${esc(D.channels.find((c) => c.id === campaign.channel)?.name || campaign.channel)}</span></div>
+            <div class="campaign-row"><div class="campaign-name"><strong>${esc(campaign.name)}</strong><span>${esc(campaign.kind)}, ${esc(campaign.product)}, ${esc(D.channels.find((c) => c.id === campaign.channel)?.name || campaign.channel)}</span></div>
             <div class="campaign-metric">${scaled(campaign.spendIndex)}<small>illustrative</small></div>
             <div class="campaign-metric">${scaled(campaign.purchasesIndex)}<small>illustrative</small></div>
             <div><span class="badge badge--neutral">Not supplied</span></div><span class="faint">${icon('arrow')}</span></div>
@@ -373,15 +373,15 @@
               <div class="flow-arrow">${icon('arrow')}</div>
               <div class="flow-col"><div class="flow-node flow-node--key"><strong>Order ID</strong><p>The proposed shared key. Must be present on campaign-attributed order records.</p></div></div>
               <div class="flow-arrow">${icon('arrow')}</div>
-              <div class="flow-col"><div class="flow-node"><strong>Returns + QC</strong><p>Reason, refund, grade and resale path. Currently not joined to campaign.</p></div></div>
+              <div class="flow-col"><div class="flow-node"><strong>Returns and QC</strong><p>Reason, refund, grade and resale path. Currently not joined to campaign.</p></div></div>
             </div>
           </div>
           <div class="card">
             <div class="card-head"><div><h3>Current data state</h3><p>Three separate breaks.</p></div>${tag('confirmed')}</div>
             <div class="src-list">
-              <div class="src-item"><span class="src-index">1</span><div><strong>Purchase → return</strong><p>Meta receives purchases but not refunds or returns.</p></div></div>
-              <div class="src-item"><span class="src-index">2</span><div><strong>Creative → order</strong><p>Reliable source attribution exists for only ≈40% of Shopify orders.</p></div></div>
-              <div class="src-item"><span class="src-index">3</span><div><strong>Return → channel</strong><p>The weekly returns sheet has no sales channel field.</p></div></div>
+              <div class="src-item"><span class="src-index">1</span><div><strong>Purchase to return</strong><p>Meta receives purchases but not refunds or returns.</p></div></div>
+              <div class="src-item"><span class="src-index">2</span><div><strong>Creative to order</strong><p>Reliable source attribution exists for only ≈40% of Shopify orders.</p></div></div>
+              <div class="src-item"><span class="src-index">3</span><div><strong>Return to channel</strong><p>The weekly returns sheet has no sales channel field.</p></div></div>
             </div>
             <button class="btn-primary mt-18" type="button" data-route="data">Review data connections</button>
           </div>
@@ -390,7 +390,7 @@
   }
 
   function renderCustomers() {
-    return `${pageIntro('Customer insights', 'Complaints are useful evidence, but only when joined.', 'The call gives three clear complaint themes. It does not give quantified category volumes, verified customer records or repeat-versus-first-time return rates.', `<span class="context-chip">${esc(filterContext())}</span>`)}
+    return `${pageIntro('Customer insights', 'Complaints are useful evidence, but only when joined.', 'The call gives three clear complaint themes. It does not give quantified category volumes, verified customer records or repeat-versus-first time return rates.', `<span class="context-chip">${esc(filterContext())}</span>`)}
       <div class="complaint-grid">${D.customer.categories.map((category, index) => `<article class="complaint-card">
         <div class="complaint-icon">${String(index + 1).padStart(2, '0')}</div>
         <h3>${esc(category.title)}</h3><p>${esc(category.summary)}</p>
@@ -398,11 +398,11 @@
         <div class="mt-12">${badge('info', category.status)}</div>
       </article>`).join('')}</div>
       <section class="section">
-        ${sectionHead('Voice of customer', 'Illustrative samples written to show how unstructured complaints would be classified. These are not quoted customer records.', tag('demo', 'Illustrative samples'))}
+        ${sectionHead('Customer complaint examples', 'Illustrative samples written to show how unstructured complaints would be classified. These are not quoted customer records.', tag('demo', 'Illustrative samples'))}
         <div class="grid grid--23">
           <div class="card"><div class="quote-list">${D.customer.samples.map((sample) => `<div class="quote"><p>${esc(sample.text)}</p><div class="wrap" style="display:flex;gap:7px;flex-wrap:wrap">${badge('neutral', sample.theme)}${tag('demo', sample.disclosure)}</div></div>`).join('')}</div></div>
           <div class="card">
-            <div class="card-head"><div><h3>Where feedback breaks</h3><p>Structural reasons a root cause is hard to prove.</p></div>${tag('confirmed')}</div>
+            <div class="card-head"><div><h3>Where feedback breaks down</h3><p>Structural reasons a root cause is hard to prove.</p></div>${tag('confirmed')}</div>
             <div class="src-list">${D.customer.fragmentation.map((item, index) => `<div class="src-item"><span class="src-index">${index + 1}</span><p>${esc(item)}</p></div>`).join('')}</div>
           </div>
         </div>
@@ -411,13 +411,13 @@
         ${sectionHead('Customer type analysis', 'A deliberately unavailable view: the data needed is clear, but it was not supplied.', tag('confirmed'))}
         <div class="grid grid--23">
           <div class="card">
-            <div class="locked"><div class="locked-inner">${icon('info')}<strong class="mt-12">Return rate by customer type is unavailable</strong><p>Repeat versus first-time return rates are unknown. The join needs a stable customer identifier on orders and returns plus historical order data.</p>${badge('risk', 'Requires data')}</div></div>
+            <div class="locked"><div class="locked-inner">${icon('info')}<strong class="mt-12">Return rate by customer type is unavailable</strong><p>Repeat versus first time return rates are unknown. The join needs a stable customer identifier on orders and returns plus historical order data.</p>${badge('risk', 'Requires data')}</div></div>
           </div>
           <div class="card">
             <div class="card-head"><div><h3>Data required</h3><p>What to request before this view can be trusted.</p></div></div>
             <div class="src-list">
               <div class="src-item"><span class="src-index">A</span><div><strong>Customer identifier</strong><p>Stable across website orders and support tickets.</p></div></div>
-              <div class="src-item"><span class="src-index">B</span><div><strong>Historical order sequence</strong><p>To define first-time versus repeat orders consistently.</p></div></div>
+              <div class="src-item"><span class="src-index">B</span><div><strong>Historical order sequence</strong><p>To define first time versus repeat orders consistently.</p></div></div>
               <div class="src-item"><span class="src-index">C</span><div><strong>Return outcome by order</strong><p>Joined by order ID, with channel and reason.</p></div></div>
               <div class="src-item"><span class="src-index">D</span><div><strong>Deduplicated survey responses</strong><p>Influencer and Instagram responses overlap and must not be summed.</p></div></div>
             </div>
@@ -455,13 +455,13 @@
     return `${pageIntro('Order investigation', 'One order ID can connect eight fragmented systems.', 'Search a demonstration order to see the proposed joined journey, and where today’s data model breaks. Every record on this screen is explicitly labelled as a demonstration.', `<span class="context-chip">${tag('demo', 'Demonstration records')}</span>`)}
       <div class="card">
         <div class="search-panel">
-          <label class="search-input">${icon('order')}<span class="sr-only" style="position:absolute;left:-9999px">Search order ID</span><input id="order-search" type="search" value="${esc(state.orderQuery)}" placeholder="Search demonstration order ID…" autocomplete="off"></label>
+          <label class="search-input">${icon('order')}<span class="sr-only" style="position:absolute;left:-9999px">Search order ID</span><input id="order-search" type="search" value="${esc(state.orderQuery)}" placeholder="Search demonstration order ID" autocomplete="off"></label>
           ${D.orders.map((item) => `<button class="demo-chip" type="button" data-order-select="${esc(item.id)}">${esc(item.id)}</button>`).join('')}
         </div>
         <div id="order-results" class="mt-12">${orderResults(state.orderQuery)}</div>
       </div>
       <section class="section">
-        ${sectionHead(`Journey · ${order.id}`, order.summary, order.status === 'linked' ? tag('confirmed', 'Joinable path') : badge('risk', 'Join breaks'))}
+        ${sectionHead(`Journey for ${order.id}`, order.summary, order.status === 'linked' ? tag('confirmed', 'Joinable path') : badge('risk', 'Join breaks'))}
         <div class="grid grid--23">
           <div class="card">${journeyHtml(order)}</div>
           <div class="card">
@@ -471,7 +471,7 @@
               <dt>Journey state</dt><dd>${order.status === 'linked' ? 'Joined across sources' : 'Broken at one or more steps'}</dd>
               <dt>Sources shown</dt><dd>${new Set(order.steps.map((step) => step.source)).size} systems</dd>
             </dl>
-            <div class="callout callout--accent"><strong>What this proves</strong><p>${esc(order.takeaway)}</p></div>
+            <div class="callout callout--accent"><strong>What this shows</strong><p>${esc(order.takeaway)}</p></div>
             <div class="callout callout--blue mt-12"><strong>Join rule</strong><p>Use order ID as the primary key, add a marketplace order reference where needed, and carry channel plus campaign/creative IDs on the same record.</p></div>
           </div>
         </div>
@@ -492,7 +492,7 @@
       { id: 'data-gap', label: 'Data gaps' }
     ];
     const insights = D.insights.filter((insight) => state.insightFilter === 'all' || insightType(insight) === state.insightFilter);
-    return `${pageIntro('Insights & recommendations', 'Evidence first. Action second.', 'Each card separates what is confirmed, what is hypothesised and what data is required. Recommendations are deliberately framed as decisions to validate, not achieved outcomes.', `<span class="context-chip">${D.insights.length} investigation areas</span>`)}
+    return `${pageIntro('Insights and recommendations', 'Review the evidence, then the proposed action.', 'Each card separates what is confirmed, what is hypothesised and what data is required. Recommendations are proposed actions and tests, not achieved outcomes.', `<span class="context-chip">${D.insights.length} investigation areas</span>`)}
       <div class="insight-toolbar">${chips.map((chip) => `<button class="filter-chip ${state.insightFilter === chip.id ? 'is-active' : ''}" type="button" data-insight-filter="${esc(chip.id)}" aria-pressed="${state.insightFilter === chip.id}">${esc(chip.label)}</button>`).join('')}</div>
       <div class="insight-list">${insights.length ? insights.map((insight, index) => {
         const statusTag = insight.status === 'hypothesis' ? badge('derived', insight.statusLabel) : /data gap/i.test(insight.statusLabel) ? badge('risk', insight.statusLabel) : tag('confirmed', insight.statusLabel);
@@ -509,11 +509,11 @@
       <section class="section">
         ${sectionHead('Proposed success metrics', 'Targets only. None of these outcomes is claimed as achieved.', tag('confirmed'))}
         <div class="grid grid--23">
-          <div class="card"><div class="target-list">${D.successMetrics.map((metric) => `<div class="target"><div><strong>${esc(metric.label)}</strong><p>${esc(metric.detail)} · ${esc(metric.status)}</p></div><span class="target-value">${esc(metric.target)}</span></div>`).join('')}</div></div>
+          <div class="card"><div class="target-list">${D.successMetrics.map((metric) => `<div class="target"><div><strong>${esc(metric.label)}</strong><p>${esc(metric.detail)}, ${esc(metric.status)}</p></div><span class="target-value">${esc(metric.target)}</span></div>`).join('')}</div></div>
           <div class="card">
             <div class="card-head"><div><h3>Evidence ledger</h3><p>Confirmed and derived figures used across the prototype.</p></div></div>
-            <div class="src-list">${D.returnFacts.map((fact) => `<div class="src-item"><span class="src-index">${fact.category === 'derived' ? 'D' : 'C'}</span><div><strong>${esc(fact.label)}</strong><p>${esc(fact.value)} · ${esc(fact.note)}</p></div></div>`).join('')}</div>
-            <div class="callout callout--amber mt-18"><strong>Derived ≠ observed</strong><p>The website RTO proxy uses an assumption about population alignment. It is useful for direction, not for reporting.</p></div>
+            <div class="src-list">${D.returnFacts.map((fact) => `<div class="src-item"><span class="src-index">${fact.category === 'derived' ? 'D' : 'C'}</span><div><strong>${esc(fact.label)}</strong><p>${esc(fact.value)}, ${esc(fact.note)}</p></div></div>`).join('')}</div>
+            <div class="callout callout--amber mt-18"><strong>Derived is not observed</strong><p>The website RTO proxy uses an assumption about population alignment. It is useful for direction, not for reporting.</p></div>
           </div>
         </div>
       </section>`;
@@ -522,7 +522,7 @@
   function renderData() {
     const sources = D.sources.filter((source) => state.sourceFilter === 'all' || source.availability === state.sourceFilter);
     const chips = [{ id: 'all', label: 'All sources' }, { id: 'existing', label: 'Existing data' }, { id: 'integrate', label: 'Needs integration' }];
-    return `${pageIntro('Data connections', 'The missing product layer is a shared order key.', 'Eight systems hold parts of the story. This view distinguishes what exists today from what must be requested or integrated before return-adjusted profitability can be measured.', `<span class="context-chip">${D.sources.length} systems mapped</span>`)}
+    return `${pageIntro('Data connections', 'A shared order ID is the missing data layer.', 'Eight systems hold part of the evidence. This view separates what exists today from what must be requested or integrated before profitability after returns can be measured.', `<span class="context-chip">${D.sources.length} systems mapped</span>`)}
       <div class="insight-toolbar">${chips.map((chip) => `<button class="filter-chip ${state.sourceFilter === chip.id ? 'is-active' : ''}" type="button" data-source-filter="${esc(chip.id)}" aria-pressed="${state.sourceFilter === chip.id}">${esc(chip.label)}</button>`).join('')}</div>
       ${sources.length ? `<div class="source-grid">${sources.map((source) => `<button class="source-card" type="button" data-source="${esc(source.id)}" aria-label="Open details for ${esc(source.name)}">
         <div class="source-card-top"><span class="source-logo">${esc(source.short)}</span>${source.availability === 'existing' ? tag('confirmed', 'Existing') : badge('derived', 'Integrate')}</div>
@@ -541,8 +541,8 @@
             <div class="flow-col"><div class="flow-node flow-node--key"><strong>Order ID join layer</strong><p>Normalise order ID and marketplace reference; attach SKU, colour, channel, campaign, return reason, QC grade and customer type.</p></div></div>
             <div class="flow-arrow">${icon('arrow')}</div>
             <div class="flow-col">
-              <div class="flow-node"><strong>Decision views</strong><p>Product and colour hotspots, campaign-to-return investigation, customer themes, inventory actions.</p></div>
-              <div class="flow-node"><strong>Limits</strong><p>Return-adjusted ROAS stays unavailable until attribution and return outcomes are joined.</p></div>
+              <div class="flow-node"><strong>Decision reports</strong><p>Product and colour hotspots, campaign to return investigation, customer themes, inventory actions.</p></div>
+              <div class="flow-node"><strong>Limits</strong><p>ROAS after returns stays unavailable until attribution and return outcomes are joined.</p></div>
             </div>
           </div>
         </div>
@@ -568,9 +568,9 @@
 
   function renderAnalysis() {
     const a = D.analysisSections;
-    return `${pageIntro('Supporting analysis', 'Product thinking behind Breltz Intelligence', 'A concise version of the one-page business analysis. A print-ready HTML document and Markdown source are also included in the repository.', `<div class="doc-actions" style="margin:0"><a class="btn-primary" href="analysis.html" target="_blank" rel="noopener">${icon('external')} One-page document</a><a class="btn-secondary" href="analysis.md" target="_blank" rel="noopener">Markdown</a></div>`)}
+    return `${pageIntro('Supporting analysis', 'Analysis behind Breltz Intelligence', 'A short version of the one page business analysis. A print ready HTML document and Markdown source are also included in the repository.', `<div class="doc-actions" style="margin:0"><a class="btn-primary" href="analysis.html" target="_blank" rel="noopener">${icon('external')} One page document</a><a class="btn-secondary" href="ANALYSIS.md" target="_blank" rel="noopener">Markdown</a></div>`)}
       <article class="analysis-doc">
-        <header><p class="eyebrow">Breltz · Assignment analysis</p><h2>Growth without return visibility is not profitable growth</h2><p class="lede">Breltz Intelligence is an order-ID-centred returns and profitability platform that connects acquisition, product representation, support, returns and QC evidence so the team can act on root causes rather than dashboard symptoms.</p></header>
+        <header><p class="eyebrow">Breltz, Assignment analysis</p><h2>Return visibility is needed to judge profitability</h2><p class="lede">Breltz Intelligence is a returns and profitability platform built around order ID. It connects acquisition, product representation, support, returns and QC evidence so the team can investigate root causes rather than dashboard symptoms.</p></header>
         <div class="analysis-cols">
           <div class="analysis-panel analysis-panel--accent"><h3>Business context</h3>${paragraphList(a.context)}</div>
           <div class="analysis-panel analysis-panel--red"><h3>Problem statement</h3>${paragraphList(a.problem)}</div>
@@ -644,7 +644,7 @@
       <p class="mt-12">${esc(kpi.detail.definition)}</p>
       ${definitionHtml([
         ['Source', esc(kpi.detail.source)],
-        ['Filter behaviour', 'Confirmed call figures are not filter-scoped.'],
+        ['Filter behaviour', 'Confirmed call figures do not change with filters.'],
         ['Related', esc(kpi.detail.related)]
       ])}
       <h3>Caveats</h3><div class="drawer-list">${kpi.detail.caveats.map((item) => `<div class="drawer-list-item"><p>${esc(item)}</p></div>`).join('')}</div>`);
@@ -662,8 +662,8 @@
     const channel = D.channels.find((item) => item.id === id);
     if (!channel) return;
     openDrawer('Channel detail', channel.name, `${tag('confirmed')}<p class="mt-12">${esc(channel.scope)}</p>
-      ${definitionHtml([['Sales share', `≈${channel.share}%`], ['Customer-initiated returns', esc(channel.returnLabel)], ['Returns sheet channel field', channel.id === 'website' ? 'Available for website rows via order join' : 'Not present in the weekly returns sheet']])}
-      <h3>Investigation note</h3><p>${channel.id === 'myntra' ? 'Myntra has the highest stated customer-initiated return rate and a reportedly outdated listing. Review order-level reasons before assigning a cause.' : channel.id === 'amazon' ? 'Amazon has a lower stated return rate, rich reviews and a visual size comparison. This is a useful contrast for website product presentation.' : channel.id === 'website' ? 'Website returns are customer-initiated at 21–22%; COD RTO is discussed separately and should not be merged into this rate.' : 'Corporate gifting and mall pop-ups are combined in the remaining 8%. No return rate was supplied.'}</p>`);
+      ${definitionHtml([['Sales share', `≈${channel.share}%`], ['Customer returns', esc(channel.returnLabel)], ['Returns sheet channel field', channel.id === 'website' ? 'Available for website rows via order join' : 'Not present in the weekly returns sheet']])}
+      <h3>Investigation note</h3><p>${channel.id === 'myntra' ? 'Myntra has the highest stated customer return rate and a reportedly outdated listing. Review order-level reasons before assigning a cause.' : channel.id === 'amazon' ? 'Amazon has a lower stated return rate, rich reviews and a visual size comparison. This is a useful contrast for website product presentation.' : channel.id === 'website' ? 'Website customer returns are 21–22%; COD RTO is discussed separately and should not be merged into this rate.' : 'Corporate gifting and mall pop-ups are combined in the remaining 8%. No return rate was supplied.'}</p>`);
   }
 
   function openProduct(id) {
@@ -673,12 +673,12 @@
       <p class="mt-12">${esc(product.finding)}.</p>
       ${definitionHtml([
         ['Official fit', esc(product.officialFit)],
-        ['Return volume index', `${scaled(product.volumeIndex)} · illustrative`],
-        ['Return rate index', `${scaled(product.rateIndex)} · illustrative`],
+        ['Return volume index', `${scaled(product.volumeIndex)}, illustrative`],
+        ['Return rate index', `${scaled(product.rateIndex)}, illustrative`],
         ['Complaint themes', esc(product.reasons.join(', '))]
       ])}
       <div class="callout callout--amber"><strong>Context</strong><p>${esc(product.note)}</p></div>
-      <h3>Data needed for a measured conclusion</h3><div class="drawer-list"><div class="drawer-list-item"><p>SKU and colour-level return rates with order denominators.</p></div><div class="drawer-list-item"><p>Return reasons joined to product, channel and creative identifiers.</p></div></div>`);
+      <h3>Data needed for a measured conclusion</h3><div class="drawer-list"><div class="drawer-list-item"><p>Return rates by SKU and colour with order denominators.</p></div><div class="drawer-list-item"><p>Return reasons joined to product, channel and creative identifiers.</p></div></div>`);
   }
 
   function openCampaign(id) {
@@ -689,14 +689,14 @@
       ${definitionHtml([
         ['Product', esc(campaign.product)],
         ['Channel', esc(D.channels.find((item) => item.id === campaign.channel)?.name || campaign.channel)],
-        ['Spend index', `${scaled(campaign.spendIndex)} · illustrative`],
-        ['Purchase index', `${scaled(campaign.purchasesIndex)} · illustrative`],
+        ['Spend index', `${scaled(campaign.spendIndex)}, illustrative`],
+        ['Purchase index', `${scaled(campaign.purchasesIndex)}, illustrative`],
         ['Reported ROAS', 'Not supplied at creative level']
       ])}
       <h3>Observation and hypothesis</h3><p>${esc(campaign.issue)}</p><p>${esc(campaign.hypothesis)}</p>
       <h3>Evidence</h3><div class="drawer-list">${campaign.evidence.map((item) => `<div class="drawer-list-item"><p>${esc(item)}</p></div>`).join('')}</div>
       <h3>Data required</h3><div class="drawer-list">${campaign.dataNeeded.map((item) => `<div class="drawer-list-item"><p>${esc(item)}</p></div>`).join('')}</div>
-      <div class="callout callout--red mt-18"><strong>No return-adjusted ROAS</strong><p>This record cannot be assigned a real ROAS or profitability figure from the supplied data.</p></div>`);
+      <div class="callout callout--red mt-18"><strong>No ROAS after returns</strong><p>This record cannot be assigned a real ROAS or profitability figure from the supplied data.</p></div>`);
   }
 
   function openSource(id) {
@@ -713,7 +713,7 @@
   function openAdDetail(id) {
     const content = {
       spend: { title: 'Monthly marketing spend', html: `${tag('confirmed')}<p class="mt-12">Meta spend is approximately ₹28 lakh per month. Total monthly marketing spend is approximately ₹45–48 lakh.</p>${definitionHtml([['Derived Meta share', '≈58–62% of total monthly marketing spend']])}` },
-      'meta-roas': { title: 'Meta dashboard ROAS', html: `${tag('confirmed')}<p class="mt-12">Meta reported approximately 3.2x ROAS at the time of the call. The dashboard receives purchase events but not returns or refunds.</p><div class="callout callout--amber"><strong>Interpretation</strong><p>This is a reported purchase ROAS, not a return-adjusted profitability measure.</p></div>` },
+      'meta-roas': { title: 'Meta dashboard ROAS', html: `${tag('confirmed')}<p class="mt-12">Meta reported approximately 3.2x ROAS at the time of the call. The dashboard receives purchase events but not returns or refunds.</p><div class="callout callout--amber"><strong>Interpretation</strong><p>This is a reported purchase ROAS, not a profitability measure after returns.</p></div>` },
       'commuter-roas': { title: 'Commuter ad subset', html: `${tag('confirmed')}<p class="mt-12">Some Commuter 28L advertisements report 4.5–5x ROAS. Creative-level figures were not supplied, so this range is not assigned to any demonstration campaign in the prototype.</p>` },
       attribution: { title: 'Source attribution coverage', html: `${tag('confirmed')}<p class="mt-12">Shopify has reliable source attribution for approximately 40% of orders. WhatsApp-assisted COD orders may have no UTM, and campaign attribution is not joined to returned orders.</p><h3>Required integration</h3><p>Store campaign and creative identifiers on the order record and carry the order ID through to return and refund outcomes.</p>` }
     };
@@ -727,7 +727,7 @@
     const step = order && order.steps[Number(index)];
     if (!step) return;
     const stateLabel = step.status === 'missing' ? 'Missing link' : step.status === 'warn' ? 'Partial / unverified link' : 'Available link';
-    openDrawer('Journey step', `${orderId} · ${step.stage}`, `<div class="wrap" style="display:flex;gap:7px">${tag('demo', 'Demonstration record')}${step.status === 'missing' ? badge('risk', stateLabel) : step.status === 'warn' ? badge('derived', stateLabel) : tag('confirmed', stateLabel)}</div>
+    openDrawer('Journey step', `${orderId}, ${step.stage}`, `<div class="wrap" style="display:flex;gap:7px">${tag('demo', 'Demonstration record')}${step.status === 'missing' ? badge('risk', stateLabel) : step.status === 'warn' ? badge('derived', stateLabel) : tag('confirmed', stateLabel)}</div>
       <p class="mt-12">${esc(step.detail)}</p>
       ${definitionHtml([['Source system', esc(step.source)], ['Primary key', orderId], ['Record type', 'Illustrative demonstration']])}
       ${step.caveat ? `<div class="callout callout--amber"><strong>Caveat</strong><p>${esc(step.caveat)}</p></div>` : ''}
@@ -737,7 +737,7 @@
   function openDataKey() {
     openDrawer('Data integrity', 'How to read this prototype', `<p>Every number and record is placed in one of three categories. This distinction is part of the product, not a footnote.</p>
       ${Object.keys(D.categories).map((key) => `<div class="drawer-list-item mt-12"><div class="wrap" style="display:flex;gap:7px;margin-bottom:5px">${tag(key)}</div><p>${esc(D.categories[key].description)}</p></div>`).join('')}
-      <h3>Deliberately unavailable views</h3><div class="drawer-list"><div class="drawer-list-item"><p>Return-adjusted ROAS: requires campaign and creative IDs linked to orders plus return/refund outcomes.</p></div><div class="drawer-list-item"><p>Return rate by first-time versus repeat customer: requires stable customer identifiers and historical orders.</p></div><div class="drawer-list-item"><p>Return rate by campaign or creative: requires attribution linked to order IDs and return outcomes.</p></div></div>`);
+      <h3>Unavailable views</h3><div class="drawer-list"><div class="drawer-list-item"><p>ROAS after returns: requires campaign and creative IDs linked to orders plus refund and return outcomes.</p></div><div class="drawer-list-item"><p>Return rate by first time versus repeat customer: requires stable customer identifiers and historical orders.</p></div><div class="drawer-list-item"><p>Return rate by campaign or creative: requires attribution linked to order IDs and return outcomes.</p></div></div>`);
   }
 
   function setRoute(route) {
