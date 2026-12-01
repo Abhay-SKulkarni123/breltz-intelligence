@@ -136,25 +136,42 @@
   }
 
   function renderOverview() {
-    const channelItems = D.channels.filter((channel) => channel.id !== 'all' && channel.id !== 'other')
-      .filter((channel) => state.channel === 'all' || channel.id === state.channel)
-      .map((channel) => ({
-        label: channel.name,
-        value: (channel.returnLow + channel.returnHigh) / 2,
-        display: channel.returnLabel,
-        color: channel.id === 'myntra' ? 'red' : channel.id === 'amazon' ? 'blue' : 'amber',
-        note: `${esc(channel.scope)} ${tag('confirmed', 'Call figure')}`
-      }));
+    const channelRows = D.channels
+      .filter((channel) => channel.id !== 'all' && channel.id !== 'other')
+      .filter((channel) => state.channel === 'all' || channel.id === state.channel);
+    const otherSelected = state.channel === 'other';
+    const channelItems = channelRows.map((channel) => ({
+      label: channel.name,
+      value: (channel.returnLow + channel.returnHigh) / 2,
+      display: channel.returnShort,
+      color: channel.id === 'myntra' ? 'red' : channel.id === 'amazon' ? 'blue' : 'amber',
+      note: `${esc(channel.scope)} ${tag('confirmed', 'Call figure')}`
+    }));
+    const channelChart = channelItems.length
+      ? barChart(channelItems, { ariaLabel: 'Customer-initiated return rates by channel' })
+      : `<div class="empty-state"><strong>No customer-return rate for this channel</strong><p>${otherSelected ? 'Corporate gifting and pop-ups were supplied as a combined 8% share with no return rate.' : 'Choose another channel to view its stated return rate.'}</p></div>`;
+    const channelTable = channelRows.length
+      ? `<div class="table-wrap"><table>
+            <thead><tr><th>Channel</th><th class="num">Sales share</th><th class="num">Customer-initiated returns</th><th>Scope and limitations</th><th aria-label="Open"></th></tr></thead>
+            <tbody>${channelRows.map((channel) => `<tr class="row-link" data-channel-detail="${esc(channel.id)}" tabindex="0" role="button" aria-label="Open channel details for ${esc(channel.name)}">
+              <td><strong>${esc(channel.name)}</strong></td><td class="num">≈${channel.share}%</td><td class="num">${esc(channel.returnShort)}</td><td class="small muted">${esc(channel.scope)}</td><td class="right">${icon('arrow')}</td>
+            </tr>`).join('')}</tbody>
+          </table></div>
+          <div class="table-note">Channel rates are stated on the call. Sales shares are approximate. Marketplace reporting is separate from website reporting.</div>`
+      : `<div class="empty-state"><strong>No channel rows for this filter</strong><p>Corporate gifting and pop-ups were supplied as a combined share without a return rate.</p></div>`;
 
-    return `${pageIntro('Business overview', 'Revenue is growing while margin is falling.', 'Revenue is growing while contribution margin falls and returns remain high. Review the confirmed figures, then follow the evidence into product, channel, advertising and customer data.', `<span class="context-chip">${icon('info')} ${esc(filterContext())} ${tip('Confirmed call figures are not filter-scoped. Illustrative charts respond to filters and are labelled.')}</span>`)}
-      ${kpiGrid()}
+    return `${pageIntro('Business overview', 'Revenue is growing while margin is falling.', 'Revenue is growing while contribution margin falls and returns remain high. Review the confirmed figures, then follow the evidence into product, channel, advertising and customer data.', `<span class="context-chip">${icon('info')} ${esc(filterContext())} ${tip('The headline figures describe the previous financial year and do not change with filters. The period and channel filters adjust the illustrative indices in the Product and Advertising modules.')}</span>`)}
       <section class="section">
-        ${sectionHead('Return accounting', 'Customer returns and RTO are different failure modes and should not be combined into one KPI.', tag('confirmed'))}
+        ${sectionHead('Historical business context', 'Confirmed figures from the discovery call. They describe the previous financial year and are not recalculated for the selected date range.', tag('confirmed', 'Not filter-scoped'))}
+        ${kpiGrid()}
+      </section>
+      <section class="section">
+        ${sectionHead('Return accounting', 'Customer-initiated returns and RTO are different failure modes and should not be combined into one KPI.', tag('confirmed'))}
         <div class="grid grid--23">
           <div class="card">
-            <div class="card-head"><div><h3>Customer returns by channel</h3><p>Share of orders returned by customers, excluding RTO.</p></div>${tag('confirmed')}</div>
-            ${barChart(channelItems, { ariaLabel: 'Customer return rates by channel' })}
-            <div class="callout callout--amber mt-18"><strong>Interpretation</strong><p>The overall 30% dashboard figure includes RTO. The channel figures above count customer returns only, so they are not additive or directly comparable.</p></div>
+            <div class="card-head"><div><h3>Customer-initiated returns by channel</h3><p>Share of orders returned by customers, excluding RTO.</p></div>${tag('confirmed')}</div>
+            ${channelChart}
+            <div class="callout callout--amber mt-18"><strong>Do not compare these directly</strong><p>The reported ≈30% overall figure may include RTO, and its exact definition needs confirmation. The channel figures above count customer-initiated returns only, so the two are not additive or directly comparable.</p></div>
           </div>
           <div class="card">
             <div class="card-head"><div><h3>RTO follows a separate path</h3><p>COD risk, not a product preference signal.</p></div>${tag('confirmed')}</div>
@@ -183,16 +200,8 @@
         </div>
       </section>
       <section class="section">
-        ${sectionHead('Channel comparison', 'Sales mix and stated customer return rates. Click a channel to inspect its data scope.', tag('confirmed'))}
-        <div class="card card--flush">
-          <div class="table-wrap"><table>
-            <thead><tr><th>Channel</th><th>Sales share</th><th>Customer returns</th><th>Scope and limitations</th><th aria-label="Open"></th></tr></thead>
-            <tbody>${D.channels.filter((channel) => channel.id !== 'all').filter((channel) => state.channel === 'all' || channel.id === state.channel).map((channel) => `<tr class="row-link" data-channel-detail="${esc(channel.id)}" tabindex="0" role="button" aria-label="Open channel details for ${esc(channel.name)}">
-              <td><strong>${esc(channel.name)}</strong></td><td>≈${channel.share}%</td><td>${esc(channel.returnLabel)}</td><td class="small muted">${esc(channel.scope)}</td><td class="right">${icon('arrow')}</td>
-            </tr>`).join('')}</tbody>
-          </table></div>
-          <div class="table-note">Channel rates are stated on the call. Sales shares are approximate. Marketplace reporting is separate from website reporting.</div>
-        </div>
+        ${sectionHead('Channel comparison', 'Sales mix and stated customer-initiated return rates. Click a channel to inspect its data scope.', tag('confirmed'))}
+        <div class="card card--flush">${channelTable}</div>
       </section>
       <section class="section">
         ${sectionHead('Return cost and inventory impact', 'Returns affect contribution margin as well as customer experience.', tag('confirmed'))}
@@ -216,7 +225,7 @@
 
   function productTable() {
     return `<div class="table-wrap"><table>
-      <thead><tr><th>Product / SKU</th><th>Return signal</th><th>Relative volume</th><th>Relative rate</th><th aria-label="Open"></th></tr></thead>
+      <thead><tr><th>Product / SKU</th><th>Return signal</th><th class="num">Relative volume</th><th class="num">Relative rate</th><th aria-label="Open"></th></tr></thead>
       <tbody>${D.products.filter((product) => state.product === 'all' || product.id === state.product).map((product) => `<tr class="row-link" data-product="${esc(product.id)}" tabindex="0" role="button" aria-label="Open product details for ${esc(product.name)}">
         <td><strong>${esc(product.name)}</strong><br><span class="small muted">${esc(product.family)}</span></td>
         <td><span class="small">${esc(product.finding)}</span><br>${product.findingCategory === 'demo' ? tag('demo') : product.findingCategory === 'hypothesis' ? badge('derived', 'Hypothesis') : tag('confirmed')}</td>
@@ -455,7 +464,7 @@
     return `${pageIntro('Order investigation', 'One order ID can connect eight fragmented systems.', 'Search a demonstration order to see the proposed joined journey, and where today’s data model breaks. Every record on this screen is explicitly labelled as a demonstration.', `<span class="context-chip">${tag('demo', 'Demonstration records')}</span>`)}
       <div class="card">
         <div class="search-panel">
-          <label class="search-input">${icon('order')}<span class="sr-only" style="position:absolute;left:-9999px">Search order ID</span><input id="order-search" type="search" value="${esc(state.orderQuery)}" placeholder="Search demonstration order ID" autocomplete="off"></label>
+          <label class="search-input">${icon('order')}<span class="sr-only">Search order ID</span><input id="order-search" type="search" value="${esc(state.orderQuery)}" placeholder="Search demonstration order ID" autocomplete="off"></label>
           ${D.orders.map((item) => `<button class="demo-chip" type="button" data-order-select="${esc(item.id)}">${esc(item.id)}</button>`).join('')}
         </div>
         <div id="order-results" class="mt-12">${orderResults(state.orderQuery)}</div>
@@ -602,7 +611,7 @@
     analysis: renderAnalysis
   };
 
-  function render() {
+  function render(shouldScroll) {
     const route = routes[state.route] ? state.route : 'overview';
     const meta = routes[route];
     document.getElementById('page-eyebrow').textContent = meta.eyebrow;
@@ -613,7 +622,7 @@
       if (active) item.setAttribute('aria-current', 'page'); else item.removeAttribute('aria-current');
     });
     viewRoot.innerHTML = renderers[route]();
-    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (shouldScroll) window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function openDrawer(kicker, title, html) {
@@ -662,8 +671,8 @@
     const channel = D.channels.find((item) => item.id === id);
     if (!channel) return;
     openDrawer('Channel detail', channel.name, `${tag('confirmed')}<p class="mt-12">${esc(channel.scope)}</p>
-      ${definitionHtml([['Sales share', `≈${channel.share}%`], ['Customer returns', esc(channel.returnLabel)], ['Returns sheet channel field', channel.id === 'website' ? 'Available for website rows via order join' : 'Not present in the weekly returns sheet']])}
-      <h3>Investigation note</h3><p>${channel.id === 'myntra' ? 'Myntra has the highest stated customer return rate and a reportedly outdated listing. Review order-level reasons before assigning a cause.' : channel.id === 'amazon' ? 'Amazon has a lower stated return rate, rich reviews and a visual size comparison. This is a useful contrast for website product presentation.' : channel.id === 'website' ? 'Website customer returns are 21–22%; COD RTO is discussed separately and should not be merged into this rate.' : 'Corporate gifting and mall pop-ups are combined in the remaining 8%. No return rate was supplied.'}</p>`);
+      ${definitionHtml([['Sales share', `≈${channel.share}%`], ['Customer-initiated returns', esc(channel.returnLabel)], ['RTO', channel.id === 'website' ? 'Tracked separately from customer-initiated returns' : 'Not supplied for this channel'], ['Returns sheet channel field', channel.id === 'website' ? 'Available for website rows via order join' : 'Not present in the weekly returns sheet']])}
+      <h3>Investigation note</h3><p>${channel.id === 'myntra' ? 'Myntra has the highest stated customer-initiated return rate and a reportedly outdated listing. Review order-level reasons before assigning a cause.' : channel.id === 'amazon' ? 'Amazon has a lower stated customer-initiated return rate, rich reviews and a visual size comparison. This is a useful contrast for website product presentation.' : channel.id === 'website' ? 'Website customer-initiated returns are 21–22%; COD RTO is discussed separately and should not be merged into this rate.' : 'Corporate gifting and mall pop-ups are combined in the remaining 8%. No return rate was supplied.'}</p>`);
   }
 
   function openProduct(id) {
@@ -743,10 +752,22 @@
   function setRoute(route) {
     if (!routes[route]) return;
     if (!drawerLayer.hidden) closeDrawer();
-    state.route = route;
-    if (window.location.hash.slice(1) !== route) window.history.replaceState(null, '', `#${route}`);
     closeSidebar();
-    render();
+    if (state.route === route && window.location.hash.slice(1) === route) return;
+    state.route = route;
+    if (window.location.hash.slice(1) !== route) window.history.pushState(null, '', `#${route}`);
+    render(true);
+  }
+
+  function syncRouteFromHash() {
+    const hashRoute = window.location.hash.slice(1);
+    if (hashRoute && !routes[hashRoute]) return;
+    const route = hashRoute || 'overview';
+    if (route === state.route) return;
+    if (!drawerLayer.hidden) closeDrawer();
+    closeSidebar();
+    state.route = route;
+    render(true);
   }
 
   function openSidebar() {
@@ -817,9 +838,10 @@
       if (!drawerLayer.hidden) closeDrawer();
       closeSidebar();
     }
-    if (event.key === 'Enter' && event.target.matches('[data-channel-detail], [data-product], [data-campaign], tr.row-link')) {
+    const activatable = event.target.closest('tr.row-link, .campaign-item');
+    if (activatable && (event.key === 'Enter' || event.key === ' ')) {
       event.preventDefault();
-      event.target.click();
+      activatable.click();
     }
   });
 
@@ -839,14 +861,22 @@
     }
   });
 
-  window.addEventListener('hashchange', () => {
-    const route = window.location.hash.slice(1);
-    if (routes[route] && route !== state.route) setRoute(route);
-  });
+  const skipLink = document.querySelector('.skip-link');
+  if (skipLink) {
+    skipLink.addEventListener('click', (event) => {
+      const main = document.getElementById('main');
+      if (!main) return;
+      event.preventDefault();
+      main.focus();
+    });
+  }
+
+  window.addEventListener('hashchange', syncRouteFromHash);
+  window.addEventListener('popstate', syncRouteFromHash);
 
   const initialRoute = window.location.hash.slice(1);
   if (routes[initialRoute]) state.route = initialRoute;
   document.getElementById('date-range').value = state.period;
   document.getElementById('channel-filter').value = state.channel;
-  render();
+  render(true);
 })();

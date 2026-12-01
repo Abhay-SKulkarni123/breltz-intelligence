@@ -25,8 +25,9 @@ window.BREL = {
       share: 100,
       returnLow: null,
       returnHigh: null,
-      returnLabel: '30% overall incl. RTO',
-      scope: 'Mixed scope: overall figure includes RTO; channel figures below count customer returns only.'
+      returnShort: '≈30%',
+      returnLabel: '≈30% overall (RTO inclusion to confirm)',
+      scope: 'Reported overall figure. Whether RTO is included requires confirmation; channel figures below count customer-initiated returns only.'
     },
     {
       id: 'website',
@@ -34,8 +35,9 @@ window.BREL = {
       share: 55,
       returnLow: 21,
       returnHigh: 22,
-      returnLabel: '21–22% customer returns',
-      scope: 'Customer returns. COD RTO discussed separately.'
+      returnShort: '21–22%',
+      returnLabel: '21–22% customer-initiated returns',
+      scope: 'Customer-initiated returns. COD RTO is tracked separately.'
     },
     {
       id: 'amazon',
@@ -43,8 +45,9 @@ window.BREL = {
       share: 25,
       returnLow: 13,
       returnHigh: 14,
-      returnLabel: '13–14% customer returns',
-      scope: 'Customer returns; reporting is separate from Shopify.'
+      returnShort: '13–14%',
+      returnLabel: '13–14% customer-initiated returns',
+      scope: 'Customer-initiated returns; reporting is separate from Shopify.'
     },
     {
       id: 'myntra',
@@ -52,8 +55,9 @@ window.BREL = {
       share: 12,
       returnLow: 31,
       returnHigh: 32,
-      returnLabel: '≈31% customer returns',
-      scope: 'Reported as approximately 31% on the call; customer returns.'
+      returnShort: '≈31%',
+      returnLabel: '≈31% customer-initiated returns',
+      scope: 'Reported as approximately 31% on the call; customer-initiated returns.'
     },
     {
       id: 'other',
@@ -61,6 +65,7 @@ window.BREL = {
       share: 8,
       returnLow: null,
       returnHigh: null,
+      returnShort: 'Not supplied',
       returnLabel: 'Not supplied',
       scope: 'Combined 8% channel share. No return rate supplied.'
     }
@@ -72,12 +77,12 @@ window.BREL = {
       label: 'Revenue',
       value: '₹38',
       unit: 'Cr',
-      context: 'Previous financial year, approximate',
+      context: 'Previous financial year (not filter-scoped)',
       category: 'confirmed',
       detail: {
         definition: 'Approximate revenue for Breltz’s previous financial year, as stated on the discovery call.',
         source: 'Discovery call transcript',
-        caveats: ['Not a current-period or filter-scoped figure.', 'No month-by-month revenue series was supplied.'],
+        caveats: ['Historical context, not a current-period or filter-scoped figure.', 'No month-by-month revenue series was supplied.'],
         related: '40% topline growth was also stated on the call.'
       }
     },
@@ -86,7 +91,7 @@ window.BREL = {
       label: 'Topline growth',
       value: '40',
       unit: '%',
-      context: 'Growth with falling contribution margin',
+      context: 'Prior-year topline, not filter-scoped',
       category: 'confirmed',
       detail: {
         definition: 'Approximate topline growth stated on the call.',
@@ -114,13 +119,13 @@ window.BREL = {
       label: 'Overall returns',
       value: '30',
       unit: '%',
-      context: 'Dashboard figure including RTO',
+      context: 'Reported overall; RTO inclusion to confirm',
       category: 'confirmed',
       detail: {
-        definition: 'Overall returns figure shown on Breltz’s dashboard, including RTO.',
+        definition: 'Overall returns figure reported from Breltz’s dashboard (≈30%). Whether this figure includes RTO requires confirmation.',
         source: 'Discovery call transcript',
-        caveats: ['Not directly comparable with channel level customer return rates.', 'Customer return and RTO rates should not be added without a reconciled definition.'],
-        related: 'Website customer returns are 21–22%; Myntra ≈31%; Amazon 13–14%.'
+        caveats: ['Not directly comparable with channel level customer-initiated return rates.', 'The 30% and the 21–22% website figure are not the same metric unless the RTO inclusion is confirmed.', 'Customer-initiated returns and RTO should not be added without a reconciled definition.'],
+        related: 'Website customer-initiated returns are 21–22%; Myntra ≈31%; Amazon 13–14%.'
       }
     }
   ],
@@ -157,10 +162,10 @@ window.BREL = {
   ],
 
   returnFacts: [
-    { id: 'overall', label: 'Overall returns incl. RTO', value: '≈30%', category: 'confirmed', note: 'Dashboard figure; mixed scope.' },
-    { id: 'website', label: 'Website customer returns', value: '21–22%', category: 'confirmed', note: 'Excludes RTO discussion.' },
-    { id: 'myntra', label: 'Myntra customer returns', value: '≈31%', category: 'confirmed', note: 'Highest stated channel rate.' },
-    { id: 'amazon', label: 'Amazon customer returns', value: '13–14%', category: 'confirmed', note: 'Lowest stated channel rate.' },
+    { id: 'overall', label: 'Overall returns (definition to confirm)', value: '≈30%', category: 'confirmed', note: 'Reported dashboard figure; whether RTO is included requires confirmation.' },
+    { id: 'website', label: 'Website customer-initiated returns', value: '21–22%', category: 'confirmed', note: 'Excludes RTO discussion.' },
+    { id: 'myntra', label: 'Myntra customer-initiated returns', value: '≈31%', category: 'confirmed', note: 'Highest stated channel rate.' },
+    { id: 'amazon', label: 'Amazon customer-initiated returns', value: '13–14%', category: 'confirmed', note: 'Lowest stated channel rate.' },
     { id: 'cod', label: 'COD share of website orders', value: '≈35%', category: 'confirmed', note: 'Context for RTO.' },
     { id: 'rto', label: 'RTO within COD orders', value: '17–18%', category: 'confirmed', note: 'Applies to COD, not all website orders.' },
     { id: 'proxy', label: 'RTO as share of website orders', value: '≈6.1%', category: 'derived', note: '35% × 17.5% midpoint; assumption-led.' }
@@ -357,7 +362,7 @@ window.BREL = {
       issue: 'Myntra listing reportedly shows old photographs and a 30-litre title.',
       hypothesis: 'Listing mismatch may contribute to the higher Myntra return rate.',
       creative: 'Demonstration campaign record; no campaign figures were supplied.',
-      evidence: ['Myntra customer returns ≈31%', 'Old sleeve photo and 30-litre title reported'],
+      evidence: ['Myntra customer-initiated returns ≈31%', 'Old sleeve photo and 30-litre title reported'],
       dataNeeded: ['Marketplace order IDs linked to return reasons', 'Listing version history', 'Channel-level campaign attribution']
     },
     {
@@ -575,7 +580,7 @@ window.BREL = {
       short: 'MY',
       availability: 'existing',
       title: 'Marketplace returns and listing information',
-      description: 'Separate reporting for a channel with approximately 31% customer returns.',
+      description: 'Separate reporting for a channel with approximately 31% customer-initiated returns.',
       fields: ['Marketplace order reference', 'Return reports', 'Listing details'],
       gap: 'Listing reportedly still shows old photographs and a 30-litre title; no unified return view.',
       request: 'Order-level return reasons, listing version history and channel identifier.',
@@ -639,10 +644,10 @@ window.BREL = {
       statusLabel: 'Confirmed finding',
       problem: 'Myntra’s Commuter listing reportedly still shows old photographs of the old laptop sleeve and a 30-litre title.',
       evidence: [
-        'Myntra customer returns are approximately 31%.',
+        'Myntra customer-initiated returns are approximately 31%.',
         'Old photos and 30-litre title were reported on the call.'
       ],
-      impact: 'A clear expectation mismatch risk on a channel already showing the highest stated customer return rate.',
+      impact: 'A clear expectation mismatch risk on a channel already showing the highest stated customer-initiated return rate.',
       action: 'Audit and update the listing to match the current 28L product and sleeve, then monitor return reasons by listing version.',
       dataRequired: ['Listing version history', 'Order-level return reasons on Myntra', 'Channel identifier in the returns dataset'],
       confidence: 'Listing mismatch reported as a current finding; contribution to returns unquantified.'
@@ -715,7 +720,7 @@ window.BREL = {
   ],
 
   successMetrics: [
-    { label: 'Website customer return rate', target: '<12%', detail: 'Within two quarters. Baseline stated as 21–22%.', status: 'Target, not achieved' },
+    { label: 'Website customer-initiated return rate', target: '<12%', detail: 'Within two quarters. Baseline stated as 21–22%.', status: 'Target, not achieved' },
     { label: 'Contribution margin', target: '≥18%', detail: 'Current stated level is 9%.', status: 'Target, not achieved' },
     { label: 'Advertising profitability after returns', target: 'Measurable', detail: 'Requires order to return attribution; no current value is claimed.', status: 'Capability target' },
     { label: 'Return processing workload', target: 'Reduced', detail: 'Track manual reconciliation time and reverse-processing steps.', status: 'Directional target' },
@@ -726,7 +731,7 @@ window.BREL = {
   analysisSections: {
     context: [
       'Breltz is a Bengaluru-based backpack company founded in 2019, selling laptop backpacks, everyday commuter bags, travel bags and kids’ school bags. The website contributes approximately 55% of sales, Amazon 25%, Myntra 12%, and corporate gifting and mall pop-ups the remaining 8%.',
-      'The business grew revenue to approximately ₹38 crore in the previous financial year with roughly 40% topline growth, yet contribution margin fell from about 22% two years ago to 9%. The dashboard reports overall returns of approximately 30% including RTO, while customer return rates differ sharply by channel: website 21–22%, Myntra about 31%, and Amazon 13–14%.'
+      'The business grew revenue to approximately ₹38 crore in the previous financial year with roughly 40% topline growth, yet contribution margin fell from about 22% two years ago to 9%. The dashboard reports overall returns of approximately 30%; whether this figure includes RTO requires confirmation. Customer-initiated return rates differ sharply by channel: website 21–22%, Myntra about 31%, and Amazon 13–14%.'
     ],
     problem: [
       'Breltz can see growth, sales and a high-level returns number, but it cannot reliably determine which products, colours, channels, customers and advertisements generate costly returns. Reporting systems are disconnected: Meta sees purchases but not returns; Shopify attribution is reliable for only about 40% of orders; support complaints, return requests and call notes are fragmented; and the weekly returns sheet has no channel field.',
@@ -734,7 +739,7 @@ window.BREL = {
     ],
     evidence: [
       'Margin: ≈22% two years ago, 9% now, a decline of 13 percentage points (derived).',
-      'Returns: ≈30% overall including RTO; website customer returns 21–22%; Myntra ≈31%; Amazon 13–14%.',
+      'Returns: ≈30% overall, with RTO inclusion to confirm; website customer-initiated returns 21–22%; Myntra ≈31%; Amazon 13–14%.',
       'COD: ≈35% of website orders; RTO ≈17–18% of COD orders (≈6.1% of website orders as a derivation with assumptions).',
       'Spend: Meta ≈₹28 L/month of ≈₹45–48 L total monthly marketing spend; Meta dashboard ROAS 3.2x; some Commuter 28L ads 4.5–5x.',
       'Commuter 28L: ≈30% of website revenue, highest absolute return count; some ads claim 16-inch fit although official support is 15.6 inches.',
@@ -751,7 +756,7 @@ window.BREL = {
     ],
     unnoticed: [
       'The reported ROAS and the actual profitability of an order are different questions. A 3.2x or 4.5x purchase ROAS may be attractive while the post-return contribution is weaker; the prototype deliberately does not invent a replacement number.',
-      'RTO and customer returns are different failure modes. The overall 30% figure mixes them, while channel rates count customer returns only; treating them as one KPI hides the remedy.',
+      'RTO and customer-initiated returns are different failure modes. The overall ≈30% figure may mix them, which is why its definition needs confirming, while channel rates count customer-initiated returns only; treating them as one KPI hides the remedy.',
       'Grade A returns and stockouts can coexist. Approximately 300 Commuter units were in returns while the website stocked out, suggesting a reverse-logistics and resale-speed problem as well as a prevention problem.',
       'A reported 18% conversion lift after free returns cannot be judged without measuring the return-rate and margin effect, especially given reported two-colour ordering during sales.',
       'Survey overlap and missing order IDs are not cosmetic data-quality issues: they prevent honest segmentation by customer type and campaign.'
@@ -783,7 +788,7 @@ window.BREL = {
       'Amazon Seller Central and Myntra reports: normalised order references, return reasons and listing version history, with an explicit channel identifier.'
     ],
     metrics: [
-      'Website customer return rate below 12% within two quarters, from a stated 21–22% baseline.',
+      'Website customer-initiated return rate below 12% within two quarters, from a stated 21–22% baseline.',
       'Contribution margin of at least 18%, from the stated 9% level.',
       'Advertising profitability after returns available as a measured metric, replacing ROAS based on purchases as the optimisation signal.',
       'Reduced manual return-processing workload and faster Grade A resale.',

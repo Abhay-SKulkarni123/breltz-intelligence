@@ -8,7 +8,7 @@
 
 Breltz sells laptop backpacks, everyday commuter bags, travel bags and kids school bags. Its sales mix is approximately 55% website, 25% Amazon, 12% Myntra, and 8% corporate gifting and mall pop ups.
 
-The business is growing. Previous financial year revenue was approximately ₹38 crore with roughly 40% topline growth. Contribution margin fell from approximately 22% two years ago to 9%. The returns dashboard reports approximately 30% overall returns including RTO. Customer return rates differ by channel: website 21% to 22%, Myntra approximately 31%, and Amazon 13% to 14%.
+The business is growing. Previous financial year revenue was approximately ₹38 crore with roughly 40% topline growth. Contribution margin fell from approximately 22% two years ago to 9%. The returns dashboard reports approximately 30% overall returns, though whether this figure includes RTO requires confirmation. Customer-initiated return rates differ by channel: website 21% to 22%, Myntra approximately 31%, and Amazon 13% to 14%.
 
 Marketing spend is material. Meta spends approximately ₹28 lakh per month out of approximately ₹45 to ₹48 lakh total monthly marketing spend. Meta reported approximately 3.2x ROAS at the time of the call, and some Commuter 28L advertisements reported 4.5x to 5x ROAS.
 
@@ -23,7 +23,7 @@ Acquisition decisions are therefore based on purchase signals recorded before an
 ## 3. Evidence from the discovery call
 
 - **Margin:** approximately 22% two years ago to 9% now, a decline of 13 percentage points (derived).
-- **Returns:** approximately 30% overall including RTO; website customer returns 21% to 22%; Myntra approximately 31%; Amazon 13% to 14%.
+- **Returns:** approximately 30% overall, with RTO inclusion to confirm; website customer-initiated returns 21% to 22%; Myntra approximately 31%; Amazon 13% to 14%.
 - **COD and RTO:** COD is approximately 35% of website orders. RTO is approximately 17% to 18% of COD orders. A directional derivation puts RTO at approximately 6.1% of website orders, assuming the two populations align.
 - **Advertising:** Meta spend approximately ₹28 lakh per month, total marketing approximately ₹45 to ₹48 lakh per month, Meta dashboard ROAS 3.2x, and some Commuter 28L ads 4.5x to 5x.
 - **Commuter 28L:** approximately 30% of website revenue and the highest absolute return count. Official support is up to 15.6 inch laptops, but ad copy was changed to 16 inch despite a tight fit and strained zipper.
@@ -46,7 +46,7 @@ Acquisition decisions are therefore based on purchase signals recorded before an
 ## 5. Unnoticed problems and hypotheses
 
 - **Reported ROAS is not profitability after returns.** A 3.2x or 4.5x purchase ROAS may overstate profitable demand if orders are returned. The correct response is not to invent a number, but to build the join that makes the number measurable.
-- **RTO and customer returns are different failure modes.** The 30% overall figure includes RTO, while channel figures count customer returns. Treating these as a single KPI hides whether the remedy is logistics, product expectation or policy design.
+- **RTO and customer-initiated returns are different failure modes.** The ≈30% overall figure may include RTO, so its definition needs confirming, while channel figures count customer-initiated returns. Treating these as a single KPI hides whether the remedy is logistics, product expectation or policy design.
 - **Grade A returns and stockouts can coexist.** Approximately 300 Commuter units were in returns while the website stocked out. The problem includes resale speed and inventory visibility, not only return prevention.
 - **The free return policy needs a cohort measurement.** An 18% conversion lift cannot be judged without measuring returns and contribution margin for the affected prepaid cohorts. Two colour purchase behaviour may be a factor, but it is not proven.
 - **Survey overlap and missing order IDs are analytical blockers.** Influencer and Instagram responses overlap and must not be added. Missing order IDs prevent reliable joins between support complaints and return outcomes.
@@ -125,7 +125,7 @@ Two important joins cannot be made today: campaign and creative attribution to r
 
 These are targets, not achieved outcomes.
 
-1. Website customer return rate **below 12% within two quarters**, from a stated 21% to 22% baseline.
+1. Website customer-initiated return rate **below 12% within two quarters**, from a stated 21% to 22% baseline.
 2. Contribution margin **at least 18%**, from the stated 9% level.
 3. Profitability after returns **measurable**, replacing purchase ROAS as the optimisation signal once attribution exists.
 4. Reduced manual return processing workload and faster Grade A resale.
